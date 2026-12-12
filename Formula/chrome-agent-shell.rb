@@ -1,8 +1,8 @@
 class ChromeAgentShell < Formula
   desc "Local daemon and native messaging host for the chrome-agent-shell extension"
   homepage "https://github.com/vuvv-dev/chrome-agent-shell"
-  url "https://github.com/vuvv-dev/chrome-agent-shell/archive/refs/tags/v0.0.4.tar.gz"
-  sha256 "626887e50eb6ef51a276f8b576ba7b9234375e0c6a859290db123ae8e55152c0"
+  url "https://github.com/vuvv-dev/chrome-agent-shell/archive/refs/tags/v0.0.5.tar.gz"
+  sha256 "7eeae3ea79e166d299bbd7c779ad7fc81665d4170554afdd1fe64bdfe4dda738"
   license "AGPL-3.0-only"
 
   depends_on "node"
