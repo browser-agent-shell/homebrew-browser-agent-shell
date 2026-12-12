@@ -2,7 +2,6 @@ class ChromeAgentShell < Formula
   desc "Local daemon and native messaging host for the chrome-agent-shell extension"
   homepage "https://github.com/vuvv-dev/chrome-agent-shell"
   url "https://github.com/vuvv-dev/chrome-agent-shell/archive/refs/tags/v0.0.1.tar.gz"
-  version "0.0.1"
   sha256 "4b4453e6ea688ad2372a75f9b72e669cf8257ae39a66112b225a62934d266a99"
   license "AGPL-3.0-only"
 
@@ -110,6 +109,6 @@ class ChromeAgentShell < Formula
                  ".then((m) => process.exit(m.HOST_NAME === 'com.chrome_agent_shell' ? 0 : 1))"
     system node, "-e", session_probe
     system node, "-e", host_probe
-    system "#{bin}/chrome-agent-shell-setup", "--help"
+    system bin/"chrome-agent-shell-setup", "--help"
   end
 end
