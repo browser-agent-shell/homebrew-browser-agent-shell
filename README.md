@@ -1,6 +1,6 @@
 # Homebrew tap for chrome-agent-shell
 
-The daemon that drives the [chrome-agent-shell](https://github.com/vuvv-dev/chrome-agent-shell)
+The daemon that drives the [chrome-agent-shell](https://github.com/chrome-agent-shell/chrome-agent-shell)
 extension. The extension itself comes from the Chrome Web Store; this installs the
 part that has to live on your machine, because a browser extension cannot install
 software by itself and never will be able to.
@@ -8,7 +8,7 @@ software by itself and never will be able to.
 ## Install
 
 ```sh
-brew tap vuvv-dev/chrome-agent-shell
+brew tap chrome-agent-shell/chrome-agent-shell
 brew install chrome-agent-shell
 chrome-agent-shell-setup      # registers the native messaging host
 chrome-agent-shell            # starts the daemon; leave it running
