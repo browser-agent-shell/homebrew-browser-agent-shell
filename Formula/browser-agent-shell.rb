@@ -1,8 +1,8 @@
-class ChromeAgentShell < Formula
-  desc "Local daemon and native messaging host for the chrome-agent-shell extension"
-  homepage "https://github.com/chrome-agent-shell/chrome-agent-shell"
-  url "https://github.com/chrome-agent-shell/chrome-agent-shell/archive/refs/tags/v0.0.8.tar.gz"
-  sha256 "5d3a76af704286399c0ac4f5214e7c43925ed93e8173f64d9677f4facb913547"
+class BrowserAgentShell < Formula
+  desc "Local daemon and native messaging host for the browser-agent-shell extension"
+  homepage "https://github.com/browser-agent-shell/browser-agent-shell"
+  url "https://github.com/browser-agent-shell/browser-agent-shell/archive/refs/tags/v0.0.9.tar.gz"
+  sha256 "3f856ea3be94bb69f15d53bbc6f965d257c13bb603696f664dcc4bae9d69fbf7"
   license "AGPL-3.0-only"
 
   depends_on "node"
@@ -31,7 +31,7 @@ class ChromeAgentShell < Formula
     SH
     chmod 0755, libexec/"native-host.sh"
 
-    (bin/"chrome-agent-shell").write <<~SH
+    (bin/"browser-agent-shell").write <<~SH
       #!/bin/sh
       exec "#{node}" "#{libexec}/daemon/mcp/server.mjs" "$@"
     SH
@@ -39,15 +39,15 @@ class ChromeAgentShell < Formula
     # Registration is a separate command, not something install does silently: it
     # writes into each browser's NativeMessagingHosts folder, and the person should
     # be able to see that happen once.
-    (bin/"chrome-agent-shell-setup").write <<~SH
+    (bin/"browser-agent-shell-setup").write <<~SH
       #!/bin/sh
       set -eu
       HOST="#{libexec}/native-host.sh"
       case "${1:-}" in
         --help|-h)
-          echo "usage: chrome-agent-shell-setup [--dry-run|--uninstall]"
+          echo "usage: browser-agent-shell-setup [--dry-run|--uninstall]"
           echo ""
-          echo "Registers the native messaging host so the chrome-agent-shell"
+          echo "Registers the native messaging host so the browser-agent-shell"
           echo "extension can start the local daemon. Restart Chrome afterwards."
           exit 0
           ;;
@@ -72,8 +72,8 @@ class ChromeAgentShell < Formula
     <<~EOS
       Two steps are left, both of them on purpose:
 
-        chrome-agent-shell-setup      # registers the native messaging host
-        chrome-agent-shell            # starts the daemon; leave it running
+        browser-agent-shell-setup      # registers the native messaging host
+        browser-agent-shell            # starts the daemon; leave it running
 
       Then restart Chrome, open the extension's side panel, and it changes from
       "No agent connected" to "Agent connected" as soon as the daemon answers.
@@ -82,11 +82,11 @@ class ChromeAgentShell < Formula
         - one JSON manifest per browser, in each NativeMessagingHosts folder
         - nothing else; the launcher it points at is already in the prefix
 
-      `chrome-agent-shell-setup --dry-run` prints those paths without writing.
-      `chrome-agent-shell-setup --uninstall` removes them.
+      `browser-agent-shell-setup --dry-run` prints those paths without writing.
+      `browser-agent-shell-setup --uninstall` removes them.
 
       The pairing secret is not created here. The daemon writes it on first start,
-      into ~/.chrome-agent-shell/session.json (mode 0600), and the native host hands
+      into ~/.browser-agent-shell/session.json (mode 0600), and the native host hands
       it to the extension over the messaging channel.
 
       The extension itself is installed from the Chrome Web Store.
@@ -98,8 +98,8 @@ class ChromeAgentShell < Formula
     # native messaging framing, the other on stdio MCP. So the test proves the files
     # are in place and that node can load the daemon's modules from the prefix,
     # which is what a broken install fails at.
-    assert_predicate bin/"chrome-agent-shell", :executable?
-    assert_predicate bin/"chrome-agent-shell-setup", :executable?
+    assert_predicate bin/"browser-agent-shell", :executable?
+    assert_predicate bin/"browser-agent-shell-setup", :executable?
     assert_predicate libexec/"native-host.sh", :executable?
 
     node = formula_opt_bin("node")/"node"
@@ -109,6 +109,6 @@ class ChromeAgentShell < Formula
                  ".then((m) => process.exit(m.HOST_NAME === 'com.chrome_agent_shell' ? 0 : 1))"
     system node, "-e", session_probe
     system node, "-e", host_probe
-    system bin/"chrome-agent-shell-setup", "--help"
+    system bin/"browser-agent-shell-setup", "--help"
   end
 end
