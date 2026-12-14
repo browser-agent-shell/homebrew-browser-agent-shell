@@ -1,8 +1,8 @@
 class BrowserAgentShell < Formula
   desc "Local daemon and native messaging host for the browser-agent-shell extension"
   homepage "https://github.com/browser-agent-shell/browser-agent-shell"
-  url "https://github.com/browser-agent-shell/browser-agent-shell/archive/refs/tags/v0.0.10.tar.gz"
-  sha256 "9307452d2bf4a0902f418bdc87253776e5958e261b93546522fda85fccc49896"
+  url "https://github.com/browser-agent-shell/browser-agent-shell/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "e0ec28b365f33e00b2606a7a782097507bb7cc2e63a28336c6511f9c47eaa5f1"
   license "AGPL-3.0-only"
 
   depends_on "node"
@@ -73,10 +73,15 @@ class BrowserAgentShell < Formula
       Two steps are left, both of them on purpose:
 
         browser-agent-shell-setup      # registers the native messaging host
-        browser-agent-shell            # starts the daemon; leave it running
+        claude mcp add browser-agent-shell -s user -- browser-agent-shell
 
-      Then restart Chrome, open the extension's side panel, and it changes from
-      "No agent connected" to "Agent connected" as soon as the daemon answers.
+      Then restart Chrome and open the extension's side panel. You do not start the
+      daemon yourself: the native host and each MCP client start it when nothing is
+      running. `browser-agent-shell --serve` runs it in a terminal to watch it.
+
+      Upgrading from 0.0.x: stop the old daemon once (or log out and back in).
+      Clients from 0.1.0 check the daemon's proof of the pairing secret, and an
+      older daemon does not send one.
 
       What the setup step writes:
         - one JSON manifest per browser, in each NativeMessagingHosts folder
@@ -89,7 +94,8 @@ class BrowserAgentShell < Formula
       into ~/.browser-agent-shell/session.json (mode 0600), and the native host hands
       it to the extension over the messaging channel.
 
-      The extension itself is installed from the Chrome Web Store.
+      The extension itself comes from the GitHub releases of
+      browser-agent-shell/browser-agent-shell (Load unpacked in chrome://extensions).
     EOS
   end
 
@@ -106,7 +112,7 @@ class BrowserAgentShell < Formula
     session_probe = "import('#{libexec}/daemon/session.mjs')" \
                     ".then((m) => process.exit(typeof m.writeSession === 'function' ? 0 : 1))"
     host_probe = "import('#{libexec}/extension/src/install-host.mjs')" \
-                 ".then((m) => process.exit(m.HOST_NAME === 'com.chrome_agent_shell' ? 0 : 1))"
+                 ".then((m) => process.exit(m.HOST_NAME === 'com.browser_agent_shell' ? 0 : 1))"
     system node, "-e", session_probe
     system node, "-e", host_probe
     system bin/"browser-agent-shell-setup", "--help"
