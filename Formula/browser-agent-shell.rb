@@ -1,8 +1,8 @@
 class BrowserAgentShell < Formula
   desc "Local daemon and native messaging host for the browser-agent-shell extension"
   homepage "https://github.com/browser-agent-shell/browser-agent-shell"
-  url "https://github.com/browser-agent-shell/browser-agent-shell/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "84644ebeebe46efde15a93d67f71d15cabd4b0adabedc197e09869ac531fa201"
+  url "https://github.com/browser-agent-shell/browser-agent-shell/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "1bf58acf4ec32f39c5c4b09ddd14c412c23f9c578fcab6e2e6496f4475305016"
   license "AGPL-3.0-only"
 
   depends_on "node"
